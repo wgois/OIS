@@ -27,6 +27,7 @@ following restrictions:
 #include "win32/Win32KeyBoard.h"
 #include "win32/Win32Mouse.h"
 #include "win32/Win32JoyStick.h"
+#include "win32/Win32XInput.h"
 #include "OISException.h"
 
 using namespace OIS;
@@ -130,7 +131,7 @@ void Win32InputManager::_enumerateDevices()
 	for(int i = 0; i < 4; ++i)
 	{
 		XINPUT_STATE state;
-		if(XInputGetState(i, &state) != ERROR_DEVICE_NOT_CONNECTED)
+		if(Win32XInput::getState(i, &state) != ERROR_DEVICE_NOT_CONNECTED)
 		{ //Once we found 1, just check our whole list against devices
 			Win32JoyStick::CheckXInputDevices(unusedJoyStickList);
 			break;

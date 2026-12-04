@@ -24,6 +24,7 @@ following restrictions:
     3. This notice may not be removed or altered from any source distribution.
 */
 #include "win32/Win32ForceFeedback.h"
+#include "win32/Win32XInput.h"
 #include "OISException.h"
 #include <math.h>
 
@@ -512,7 +513,7 @@ void Win32ForceFeedback::_setXInputVibration(unsigned short leftPower, unsigned 
 {
 #ifdef OIS_WIN32_XINPUT_SUPPORT
 	XINPUT_STATE state;
-	if(XInputGetState(mXInputIndex, &state) == ERROR_DEVICE_NOT_CONNECTED)
+	if(Win32XInput::getState((DWORD)mXInputIndex, &state) == ERROR_DEVICE_NOT_CONNECTED)
 		return;
 
 	XINPUT_VIBRATION vibration;
@@ -521,7 +522,7 @@ void Win32ForceFeedback::_setXInputVibration(unsigned short leftPower, unsigned 
 	vibration.wLeftMotorSpeed  = leftPower;
 	vibration.wRightMotorSpeed = rightPower;
 
-	if(XInputSetState((DWORD)mXInputIndex, &vibration) != ERROR_SUCCESS)
+	if(Win32XInput::setState((DWORD)mXInputIndex, &vibration) != ERROR_SUCCESS)
 		OIS_EXCEPT(E_General, "Error updating XInput device vibration!");
 #endif
 }
