@@ -26,6 +26,7 @@ following restrictions:
 #include "win32/Win32JoyStick.h"
 #include "win32/Win32InputManager.h"
 #include "win32/Win32ForceFeedback.h"
+#include "win32/Win32XInput.h"
 #include "OISEvents.h"
 #include "OISException.h"
 
@@ -44,8 +45,6 @@ following restrictions:
 		x = NULL;       \
 	}
 #endif
-
-#pragma comment(lib, "xinput.lib")
 #endif
 
 //DX Only defines macros for the JOYSTICK not JOYSTICK2, so fix it
@@ -401,7 +400,7 @@ void Win32JoyStick::captureXInput()
 {
 #ifdef OIS_WIN32_XINPUT_SUPPORT
 	XINPUT_STATE inputState;
-	if(XInputGetState((DWORD)mJoyInfo.xInputDev, &inputState) != ERROR_SUCCESS)
+	if(Win32XInput::getState((DWORD)mJoyInfo.xInputDev, &inputState) != ERROR_SUCCESS)
 		memset(&inputState, 0, sizeof(inputState));
 
 	//Sticks and triggers
